@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: nexora-life-os
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: PORT
+        value: "8080"
+      - key: NEXORA_DB_PROVIDER
+        value: Postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: NEXORA_STORAGE_PROVIDER
+        value: Postgres
+      - key: NEXORA_COOKIE_SECURE
+        value: "true"
+      - key: NEXORA_MAX_UPLOAD_MB
+        value: "5"
+      - key: NEXORA_USER_QUOTA_MB
+        value: "25"
+      - key: NEXORA_TOTAL_FILE_QUOTA_MB
+        value: "200"
+      - key: NEXORA_BACKGROUND_REMINDERS
+        value: "false"
+      - key: NEXORA_AI_ENABLED
+        value: "false"
